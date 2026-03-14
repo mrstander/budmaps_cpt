@@ -20,6 +20,7 @@ const mapDispensary = (d: any) => ({
     createdAt: serializeDate(d.createdAt),
     updatedAt: serializeDate(d.updatedAt),
     isFeatured: Boolean(d.isFeatured),
+    status: d.status || 'enabled',
 });
 
 const mapProduct = (p: any) => ({
@@ -203,10 +204,10 @@ export async function getVendorStats() {
 
     if (!orders) return null;
 
-    const totalRevenue = orders.reduce((sum, o) => sum + (o.total || 0), 0);
-    const totalCommission = orders.reduce((sum, o) => sum + (o.commission || 0), 0);
-    const totalDeliveryFees = orders.reduce((sum, o) => sum + (o.deliveryFee || 0), 0);
-    const completedOrders = orders.filter(o => o.status === 'completed' || o.status === 'processing').length;
+    const totalRevenue = orders.reduce((sum: number, o: any) => sum + (o.total || 0), 0);
+    const totalCommission = orders.reduce((sum: number, o: any) => sum + (o.commission || 0), 0);
+    const totalDeliveryFees = orders.reduce((sum: number, o: any) => sum + (o.deliveryFee || 0), 0);
+    const completedOrders = orders.filter((o: any) => o.status === 'completed' || o.status === 'processing').length;
 
     return {
         totalRevenue,

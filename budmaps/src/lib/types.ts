@@ -74,6 +74,7 @@ export type Dispensary = {
   };
   categoryIds?: string[];
   isFeatured?: boolean;
+  status?: string; // e.g., 'enabled', 'disabled', 'pending'
   updatedAt?: string | null;
   createdAt?: any;
 };

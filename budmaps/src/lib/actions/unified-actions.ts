@@ -14,6 +14,7 @@ const mapDispensary = (d: any): Dispensary => ({
     createdAt: d.createdAt ? new Date(d.createdAt).toISOString() : null,
     updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : null,
     isFeatured: Boolean(d.isFeatured),
+    status: d.status || 'enabled',
 });
 
 const mapProduct = (p: any, d?: any): ProductWithDispensary => ({
@@ -49,7 +50,7 @@ export async function getAllDispensaries(featuredOnly: boolean = false): Promise
         const wooVendors = await getWooCommerceVendors();
 
         // Merge and filter
-        const combined = [...localDispensaries, ...wooVendors];
+        const combined = [...localDispensaries, ...wooVendors].filter(d => d.status === 'enabled');
 
         if (featuredOnly) {
             return combined.filter(d => d.isFeatured || d.id?.startsWith('woo-')).slice(0, 8);
@@ -106,7 +107,7 @@ export async function getUnifiedHotDeals(): Promise<ProductWithDispensary[]> {
             dispensary: wooVendors.find(v => v.id === p.dispensaryId)
         } as ProductWithDispensary));
 
-        return [...localDeals, ...wooDeals];
+        return [...localDeals, ...wooDeals].filter(p => p.dispensary?.status === 'enabled');
     } catch (error) {
         console.error("Error in getUnifiedHotDeals:", error);
         return [];
@@ -126,8 +127,11 @@ export async function getUnifiedDispensaryBySlug(slug: string): Promise<Dispensa
             }
         }
 
-        // Fallback to WooCommerce
-        return await getWooCommerceDispensaryBySlug(slug);
+        const dispensary = await getWooCommerceDispensaryBySlug(slug);
+        if (dispensary && dispensary.status === 'enabled') {
+            return dispensary;
+        }
+        return null;
     } catch (error) {
         console.error("Error in getUnifiedDispensaryBySlug:", error);
         return null;

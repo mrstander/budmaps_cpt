@@ -17,6 +17,7 @@ const mapDispensary = (d: any) => ({
     createdAt: serializeDate(d.createdAt),
     updatedAt: serializeDate(d.updatedAt),
     isFeatured: Boolean(d.isFeatured),
+    status: d.status || 'enabled',
 });
 
 const mapProduct = (p: any) => ({

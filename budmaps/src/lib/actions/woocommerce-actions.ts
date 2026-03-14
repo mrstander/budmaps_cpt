@@ -68,7 +68,8 @@ export async function getWooCommerceVendors(): Promise<Dispensary[]> {
                     reviews: parseInt(item.rating?.count || '0'),
                     type: 'Vendor',
                     hours: mappedHours,
-                    coordinates: { top: "0", left: "0" }
+                    coordinates: { top: "0", left: "0" },
+                    status: item.enabled === true || item.enabled === 'yes' ? 'enabled' : 'disabled'
                 };
             }
 
@@ -78,7 +79,8 @@ export async function getWooCommerceVendors(): Promise<Dispensary[]> {
                 slug: item.slug,
                 imageUrl: item.avatar_urls?.['96'] || '',
                 type: 'Vendor',
-                coordinates: { top: "0", left: "0" }
+                coordinates: { top: "0", left: "0" },
+                status: 'enabled'
             };
         });
     } catch (error) {
